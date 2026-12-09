@@ -243,5 +243,1381 @@
     <!-- Restul codului CSS rămâne la fel -->
 </head>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VESTIQ - Discover premium fashion, modern essentials and timeless style.">
+  <title>VESTIQ | Premium Fashion</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #090909;
+      --white: #fff;
+      --grey: #999;
+      --light: #f5f5f3;
+      --border: #e8e8e8;
+      --accent: #c9a96e;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--black);
+      background: var(--white);
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .announcement {
+      background: var(--black);
+      color: white;
+      text-align: center;
+      padding: 11px;
+      font-size: 11px;
+      letter-spacing: 2px;
+    }
+
+    header {
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 7%;
+      border-bottom: 1px solid var(--border);
+      background: white;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 6px;
+    }
+
+    nav {
+      display: flex;
+      gap: 35px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .icon-btn {
+      border: none;
+      background: transparent;
+      font-size: 20px;
+      position: relative;
+    }
+
+    .count {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      background: black;
+      color: white;
+      border-radius: 50%;
+      width: 17px;
+      height: 17px;
+      font-size: 10px;
+      display: grid;
+      place-items: center;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 23px;
+      background: none;
+      border: 0;
+    }
+
+    /* HERO */
+
+    .hero {
+      min-height: 640px;
+      background:
+        linear-gradient(90deg, rgba(0,0,0,.72), rgba(0,0,0,.05)),
+        url('https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85') center/cover;
+      display: flex;
+      align-items: center;
+      padding: 8%;
+      color: white;
+    }
+
+    .hero-content {
+      max-width: 650px;
+      animation: appear 1s ease;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(55px, 8vw, 100px);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .hero p {
+      font-size: 15px;
+      line-height: 1.8;
+      color: #eee;
+      max-width: 440px;
+      margin-bottom: 35px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 16px 30px;
+      border: 1px solid white;
+      background: white;
+      color: black;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: .3s;
+    }
+
+    .btn:hover {
+      background: transparent;
+      color: white;
+    }
+
+    .btn-dark {
+      background: black;
+      color: white;
+      border-color: black;
+    }
+
+    .btn-dark:hover {
+      background: white;
+      color: black;
+    }
+
+    /* GENERAL */
+
+    section {
+      padding: 90px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-heading small {
+      color: var(--accent);
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .section-heading h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 48px);
+      margin: 12px 0;
+    }
+
+    .section-heading p {
+      color: var(--grey);
+      font-size: 13px;
+    }
+
+    /* CATEGORIES */
+
+    .categories {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .category {
+      height: 380px;
+      position: relative;
+      overflow: hidden;
+      background: #eee;
+      cursor: pointer;
+    }
+
+    .category img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s;
+    }
+
+    .category:hover img {
+      transform: scale(1.07);
+    }
+
+    .category-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+      padding: 28px;
+      color: white;
+    }
+
+    .category-overlay h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 30px;
+    }
+
+    .category-overlay span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      margin-top: 8px;
+    }
+
+    /* PRODUCTS */
+
+    .products-section {
+      background: var(--light);
+    }
+
+    .shop-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 10px 18px;
+      border: 1px solid #ddd;
+      background: white;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: black;
+      color: white;
+      border-color: black;
+    }
+
+    .search {
+      padding: 12px 15px;
+      border: 1px solid #ddd;
+      outline: none;
+      width: 220px;
+      background: white;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 25px 18px;
+    }
+
+    .product-card {
+      background: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .product-image {
+      height: 320px;
+      overflow: hidden;
+      position: relative;
+      background: #eee;
+    }
+
+    .product-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: .5s;
+    }
+
+    .product-card:hover .product-image img {
+      transform: scale(1.06);
+    }
+
+    .product-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: white;
+      padding: 7px 10px;
+      font-size: 9px;
+      letter-spacing: 1px;
+      z-index: 2;
+    }
+
+    .wishlist {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 35px;
+      height: 35px;
+      border: none;
+      background: white;
+      border-radius: 50%;
+      font-size: 18px;
+      z-index: 2;
+    }
+
+    .wishlist.liked {
+      color: #d33;
+    }
+
+    .add-cart {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      border: none;
+      background: black;
+      color: white;
+      padding: 15px;
+      font-size: 10px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transform: translateY(100%);
+      transition: .3s;
+    }
+
+    .product-card:hover .add-cart {
+      transform: translateY(0);
+    }
+
+    .product-info {
+      padding: 18px 12px;
+    }
+
+    .product-info h3 {
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .product-info p {
+      color: #777;
+      font-size: 12px;
+    }
+
+    .price {
+      color: black;
+      font-weight: 700;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    .no-results {
+      grid-column: 1/-1;
+      text-align: center;
+      padding: 40px;
+      color: #777;
+    }
+
+    /* PROMOTION */
+
+    .promo {
+      min-height: 390px;
+      background:
+        linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)),
+        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1800&q=85') center/cover;
+      color: white;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .promo h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(38px, 6vw, 65px);
+      margin: 15px 0;
+    }
+
+    .promo p {
+      margin-bottom: 25px;
+      font-size: 14px;
+    }
+
+    /* ABOUT */
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 65px;
+    }
+
+    .about img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+    }
+
+    .about-text small {
+      color: var(--accent);
+      letter-spacing: 3px;
+      font-size: 11px;
+    }
+
+    .about-text h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 45px;
+      margin: 18px 0;
+    }
+
+    .about-text p {
+      color: #777;
+      line-height: 1.9;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    /* BENEFITS */
+
+    .benefits {
+      background: var(--light);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+      text-align: center;
+    }
+
+    .benefit {
+      padding: 20px;
+    }
+
+    .benefit span {
+      font-size: 30px;
+    }
+
+    .benefit h3 {
+      font-size: 13px;
+      margin: 15px 0 8px;
+      letter-spacing: 1px;
+    }
+
+    .benefit p {
+      color: #888;
+      font-size: 12px;
+    }
+
+    /* NEWSLETTER */
+
+    .newsletter {
+      text-align: center;
+      padding: 90px 20px;
+    }
+
+    .newsletter h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 38px;
+      margin-bottom: 15px;
+    }
+
+    .newsletter p {
+      color: #888;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      justify-content: center;
+      max-width: 470px;
+      margin: auto;
+    }
+
+    .newsletter-form input {
+      padding: 15px;
+      border: 1px solid #ddd;
+      flex: 1;
+      min-width: 0;
+      outline: none;
+    }
+
+    .newsletter-form button {
+      background: black;
+      color: white;
+      border: none;
+      padding: 0 22px;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      background: #090909;
+      color: white;
+      padding: 65px 7% 25px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-logo {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      margin-bottom: 18px;
+    }
+
+    footer p {
+      color: #999;
+      font-size: 12px;
+      line-height: 2;
+    }
+
+    footer h4 {
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 20px;
+    }
+
+    footer a {
+      display: block;
+      color: #999;
+      font-size: 12px;
+      margin: 12px 0;
+      transition: .3s;
+    }
+
+    footer a:hover {
+      color: white;
+    }
+
+    .copyright {
+      border-top: 1px solid #333;
+      padding-top: 22px;
+      text-align: center;
+      font-size: 11px;
+    }
+
+    /* CART */
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.5);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: .3s;
+    }
+
+    .cart-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .cart-panel {
+      position: absolute;
+      right: 0;
+      top: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: white;
+      padding: 28px;
+      transform: translateX(100%);
+      transition: .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-overlay.open .cart-panel {
+      transform: translateX(0);
+    }
+
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #eee;
+    }
+
+    .cart-header h2 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    .close-cart {
+      background: none;
+      border: none;
+      font-size: 26px;
+    }
+
+    .cart-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px 0;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .cart-item img {
+      width: 70px;
+      height: 85px;
+      object-fit: cover;
+    }
+
+    .cart-item h4 {
+      font-size: 12px;
+      margin-bottom: 7px;
+    }
+
+    .cart-item p {
+      font-size: 12px;
+      color: #777;
+    }
+
+    .remove-item {
+      border: none;
+      background: none;
+      color: #a00;
+      font-size: 11px;
+      margin-top: 8px;
+    }
+
+    .cart-bottom {
+      border-top: 1px solid #eee;
+      padding-top: 20px;
+    }
+
+    .cart-total {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .cart-bottom button {
+      width: 100%;
+    }
+
+    .cart-empty {
+      text-align: center;
+      color: #999;
+      padding: 50px 0;
+      font-size: 13px;
+    }
+
+    /* ANIMATIONS */
+
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(25px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: .7s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MOBILE */
+
+    @media(max-width: 900px) {
+      header {
+        padding: 0 5%;
+      }
+
+      nav {
+        gap: 15px;
+      }
+
+      .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .product-image {
+        height: 280px;
+      }
+
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media(max-width: 650px) {
+      header {
+        height: 68px;
+      }
+
+      .logo {
+        font-size: 23px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav {
+        position: absolute;
+        top: 68px;
+        left: 0;
+        width: 100%;
+        background: white;
+        padding: 25px;
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        border-bottom: 1px solid #eee;
+      }
+
+      nav.open {
+        display: flex;
+      }
+
+      .header-actions {
+        gap: 13px;
+      }
+
+      .hero {
+        min-height: 570px;
+        background-position: 60% center;
+      }
+
+      .hero h1 {
+        font-size: 57px;
+      }
+
+      section {
+        padding: 65px 5%;
+      }
+
+      .categories {
+        grid-template-columns: 1fr;
+      }
+
+      .category {
+        height: 330px;
+      }
+
+      .shop-tools {
+        align-items: stretch;
+      }
+
+      .search {
+        width: 100%;
+      }
+
+      .product-grid {
+        gap: 12px;
+      }
+
+      .product-image {
+        height: 220px;
+      }
+
+      .add-cart {
+        position: static;
+        transform: none;
+        padding: 12px 5px;
+      }
+
+      .product-info {
+        padding: 12px 8px;
+      }
+
+      .about {
+        grid-template-columns: 1fr;
+        gap: 30px;
+      }
+
+      .about img {
+        height: 350px;
+      }
+
+      .about-text h2 {
+        font-size: 36px;
+      }
+
+      .benefits {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 15px;
+      }
+
+      .newsletter h2 {
+        font-size: 30px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="announcement">
+    WELCOME TO VESTIQ — DISCOVER YOUR STYLE
+  </div>
+
+  <header>
+    <a href="#" class="logo">VESTIQ</a>
+
+    <nav id="navigation">
+      <a href="#">Home</a>
+      <a href="#categories">Collections</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" onclick="document.getElementById('search').focus()" aria-label="Search">⌕</button>
+      <button class="icon-btn" onclick="openCart()" aria-label="Shopping cart">
+        ♧ <span class="count" id="cart-count">0</span>
+      </button>
+      <button class="menu-toggle" onclick="toggleMenu()" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow">The new generation of fashion</div>
+        <h1>DEFINE<br>YOUR STYLE.</h1>
+        <p>Discover modern essentials, timeless pieces and a new way to express yourself. Welcome to VESTIQ.</p>
+        <a href="#shop" class="btn">Explore Collection</a>
+      </div>
+    </section>
+
+    <section id="categories" class="reveal">
+      <div class="section-heading">
+        <small>Explore VESTIQ</small>
+        <h2>Our Collections</h2>
+        <p>Find your next favourite look.</p>
+      </div>
+
+      <div class="categories">
+        <a href="#shop" class="category" onclick="filterProducts('men')">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=800&q=80" alt="Men's fashion">
+          <div class="category-overlay">
+            <h3>Men</h3>
+            <span>DISCOVER MORE →</span>
+          </div>
+        </a>
+
+        <a href="#shop" class="category" onclick="filterProducts('women')">
+          <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=800&q=80" alt="Women's fashion">
+          <div class="category-overlay">
+            <h3>Women</h3>
+            <span>DISCOVER MORE →</span>
+          </div>
+        </a>
+
+        <a href="#shop" class="category" onclick="filterProducts('accessories')">
+          <img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=800&q=80" alt="Fashion accessories">
+          <div class="category-overlay">
+            <h3>Accessories</h3>
+            <span>DISCOVER MORE →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section id="shop" class="products-section reveal">
+      <div class="section-heading">
+        <small>Carefully selected</small>
+        <h2>Featured Products</h2>
+        <p>Explore the VESTIQ selection.</p>
+      </div>
+
+      <div class="shop-tools">
+        <div class="filters">
+          <button class="filter-btn active" onclick="filterProducts('all',this)">All</button>
+          <button class="filter-btn" onclick="filterProducts('men',this)">Men</button>
+          <button class="filter-btn" onclick="filterProducts('women',this)">Women</button>
+          <button class="filter-btn" onclick="filterProducts('accessories',this)">Accessories</button>
+        </div>
+
+        <input id="search" class="search" type="search" placeholder="Search products..." oninput="searchProducts()">
+      </div>
+
+      <div class="product-grid" id="product-grid"></div>
+    </section>
+
+    <section class="promo">
+      <div>
+        <div class="eyebrow">Your style. Your rules.</div>
+        <h2>Less Ordinary.<br>More You.</h2>
+        <p>Make every outfit count.</p>
+        <a href="#shop" class="btn">Shop Now</a>
+      </div>
+    </section>
+
+    <section class="about reveal" id="about">
+      <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1000&q=80" alt="VESTIQ fashion collection">
+
+      <div class="about-text">
+        <small>THE VESTIQ STORY</small>
+        <h2>Style is an attitude.</h2>
+        <p>VESTIQ is about expressing individuality through fashion. We believe great style is more than what you wear — it's how you feel, how you express yourself and how you present yourself to the world.</p>
+        <p>Discover a collection designed to inspire confidence and creativity.</p>
+        <a href="#shop" class="btn btn-dark">Discover VESTIQ</a>
+      </div>
+    </section>
+
+    <section class="benefits reveal">
+      <div class="benefit">
+        <span>✦</span>
+        <h3>CURATED STYLE</h3>
+        <p>Discover carefully selected fashion.</p>
+      </div>
+
+      <div class="benefit">
+        <span>♡</span>
+        <h3>MADE FOR YOU</h3>
+        <p>Express your own individual style.</p>
+      </div>
+
+      <div class="benefit">
+        <span>↗</span>
+        <h3>ALWAYS EVOLVING</h3>
+        <p>Stay inspired by new trends.</p>
+      </div>
+    </section>
+
+    <section class="newsletter reveal">
+      <h2>Join the VESTIQ Community</h2>
+      <p>Be the first to hear about new collections and special offers.</p>
+
+      <form class="newsletter-form" onsubmit="subscribe(event)">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit">SUBSCRIBE</button>
+      </form>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">VESTIQ</div>
+        <p>Modern fashion. Individual style.<br>Discover something different.</p>
+      </div>
+
+      <div>
+        <h4>EXPLORE</h4>
+        <a href="#">Home</a>
+        <a href="#categories">Collections</a>
+        <a href="#shop">Shop</a>
+        <a href="#about">About Us</a>
+      </div>
+
+      <div>
+        <h4>INFORMATION</h4>
+        <a href="#contact">Contact</a>
+        <a href="#contact">FAQ</a>
+        <a href="#contact">Shipping</a>
+        <a href="#contact">Returns</a>
+      </div>
+
+      <div>
+        <h4>FOLLOW US</h4>
+        <a href="https://instagram.com/" target="_blank" rel="noopener">Instagram ↗</a>
+        <a href="https://tiktok.com/" target="_blank" rel="noopener">TikTok ↗</a>
+        <a href="https://facebook.com/" target="_blank" rel="noopener">Facebook ↗</a>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> VESTIQ. All rights reserved.
+    </div>
+  </footer>
+
+  <!-- SHOPPING CART -->
+
+  <div class="cart-overlay" id="cart-overlay" onclick="overlayClick(event)">
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h2>Your Shopping Bag</h2>
+        <button class="close-cart" onclick="closeCart()">×</button>
+      </div>
+
+      <div class="cart-items" id="cart-items"></div>
+
+      <div class="cart-bottom">
+        <div class="cart-total">
+          <span>Total</span>
+          <span id="cart-total">€0.00</span>
+        </div>
+        <button class="btn btn-dark" onclick="checkout()">Continue to Checkout</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // PRODUCTS
+    // Replace these demo products with your real products and prices.
+
+    const products = [
+      {
+        id: 1,
+        name: "Essential Streetwear",
+        category: "men",
+        price: 49.99,
+        tag: "POPULAR",
+        image: "https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 2,
+        name: "Classic Urban Jacket",
+        category: "men",
+        price: 89.99,
+        tag: "NEW",
+        image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 3,
+        name: "Minimalist Outfit",
+        category: "women",
+        price: 59.99,
+        tag: "TRENDING",
+        image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 4,
+        name: "Premium Sneakers",
+        category: "men",
+        price: 74.99,
+        tag: "POPULAR",
+        image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 5,
+        name: "Elegant Fashion",
+        category: "women",
+        price: 69.99,
+        tag: "NEW",
+        image: "https://images.unsplash.com/photo-1485230895905-ec40ba36b9bc?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 6,
+        name: "Premium Watch",
+        category: "accessories",
+        price: 99.99,
+        tag: "EXCLUSIVE",
+        image: "https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 7,
+        name: "Modern Handbag",
+        category: "accessories",
+        price: 64.99,
+        tag: "NEW",
+        image: "https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        id: 8,
+        name: "Urban Essentials",
+        category: "men",
+        price: 44.99,
+        tag: "POPULAR",
+        image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem("vestiq-cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("vestiq-wishlist") || "[]");
+    let currentCategory = "all";
+
+    const money = value => "€" + value.toFixed(2);
+
+    // DISPLAY PRODUCTS
+
+    function displayProducts(list) {
+      const grid = document.getElementById("product-grid");
+
+      if (!list.length) {
+        grid.innerHTML = '<div class="no-results">No products found. Try another search.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(product => `
+        <article class="product-card">
+          <div class="product-image">
+            <span class="product-tag">${product.tag}</span>
+
+            <button class="wishlist ${wishlist.includes(product.id) ? 'liked' : ''}"
+              onclick="toggleWishlist(${product.id})"
+              aria-label="Add to wishlist">
+              ${wishlist.includes(product.id) ? '♥' : '♡'}
+            </button>
+
+            <img src="${product.image}" alt="${product.name}" loading="lazy">
+
+            <button class="add-cart" onclick="addToCart(${product.id})">
+              Add to Bag +
+            </button>
+          </div>
+
+          <div class="product-info">
+            <h3>${product.name}</h3>
+            <p>${product.category.toUpperCase()}</p>
+            <div class="price">${money(product.price)}</div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // FILTER PRODUCTS
+
+    function filterProducts(category, button) {
+      currentCategory = category;
+
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        btn.classList.remove("active");
+      });
+
+      if (button) button.classList.add("active");
+
+      else {
+        const matching = [...document.querySelectorAll(".filter-btn")].find(
+          btn => btn.textContent.toLowerCase() === category
+        );
+        if (matching) matching.classList.add("active");
+      }
+
+      searchProducts();
+    }
+
+    // SEARCH
+
+    function searchProducts() {
+      const term = document.getElementById("search").value.toLowerCase();
+
+      const filtered = products.filter(product => {
+        const matchesCategory =
+          currentCategory === "all" ||
+          product.category === currentCategory;
+
+        const matchesSearch =
+          product.name.toLowerCase().includes(term) ||
+          product.category.includes(term);
+
+        return matchesCategory && matchesSearch;
+      });
+
+      displayProducts(filtered);
+    }
+
+    // CART
+
+    function saveCart() {
+      localStorage.setItem("vestiq-cart", JSON.stringify(cart));
+      updateCart();
+    }
+
+    function addToCart(id) {
+      const item = cart.find(product => product.id === id);
+
+      if (item) item.quantity++;
+      else cart.push({ id, quantity: 1 });
+
+      saveCart();
+      openCart();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter(product => product.id !== id);
+      saveCart();
+    }
+
+    function updateCart() {
+      const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => {
+        const product = products.find(p => p.id === item.id);
+        return sum + (product ? product.price * item.quantity : 0);
+      }, 0);
+
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("cart-total").textContent = money(total);
+
+      const container = document.getElementById("cart-items");
+
+      if (!cart.length) {
+        container.innerHTML = '<div class="cart-empty">Your shopping bag is empty.</div>';
+        return;
+      }
+
+      container.innerHTML = cart.map(item => {
+        const product = products.find(p => p.id === item.id);
+        if (!product) return "";
+
+        return `
+          <div class="cart-item">
+            <img src="${product.image}" alt="${product.name}">
+            <div>
+              <h4>${product.name}</h4>
+              <p>${money(product.price)} × ${item.quantity}</p>
+              <button class="remove-item" onclick="removeFromCart(${product.id})">
+                REMOVE
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openCart() {
+      document.getElementById("cart-overlay").classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeCart() {
+      document.getElementById("cart-overlay").classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function overlayClick(event) {
+      if (event.target.id === "cart-overlay") closeCart();
+    }
+
+    // WISHLIST
+
+    function toggleWishlist(id) {
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+      } else {
+        wishlist.push(id);
+      }
+
+      localStorage.setItem("vestiq-wishlist", JSON.stringify(wishlist));
+      searchProducts();
+    }
+
+    // CHECKOUT DEMO
+
+    function checkout() {
+      if (!cart.length) {
+        alert("Your shopping bag is empty!");
+        return;
+      }
+
+      alert("Thank you for shopping with VESTIQ! Online checkout is not yet connected. Please connect a payment and order service before accepting real orders.");
+    }
+
+    // MOBILE MENU
+
+    function toggleMenu() {
+      document.getElementById("navigation").classList.toggle("open");
+    }
+
+    document.querySelectorAll("#navigation a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("navigation").classList.remove("open");
+      });
+    });
+
+    // NEWSLETTER DEMO
+
+    function subscribe(event) {
+      event.preventDefault();
+      alert("Thank you for your interest in VESTIQ!");
+      event.target.reset();
+    }
+
+    // SCROLL ANIMATIONS
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    // INITIALIZE
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    displayProducts(products);
+    updateCart();
+  </script>
+
+</body>
+</html>
+
 
 
