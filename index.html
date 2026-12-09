@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestiq — Descoperă Branduri de Haine</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f8f9fa;
+            color: #212529;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 35px 15px;
+            background-color: #111;
+            color: white;
+            border-radius: 10px;
+        }
+        header h1 {
+            margin-bottom: 8px;
+            font-size: 2.5rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        header p {
+            color: #ccc;
+            font-size: 1.05rem;
+        }
+        .controls {
+            max-width: 900px;
+            width: 100%;
+            margin: 0 auto 30px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        #searchInput {
+            width: 100%;
+            padding: 15px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
+        #searchInput:focus {
+            border-color: #111;
+        }
+        .filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+        .filter-btn {
+            padding: 8px 16px;
+            border: 1px solid #111;
+            background-color: white;
+            color: #111;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background-color: #111;
+            color: white;
+        }
+        .brands-grid {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            flex: 1;
+        }
+        .brand-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.2s;
+        }
+        .brand-card:hover {
+            transform: translateY(-5px);
+        }
+        .brand-category {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #6c757d;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .brand-name {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: #111;
+        }
+        .brand-desc {
+            font-size: 0.95rem;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        .brand-link {
+            display: inline-block;
+            text-align: center;
+            padding: 10px;
+            background-color: #111;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+        .brand-link:hover {
+            background-color: #333;
+        }
+        .no-results {
+            text-align: center;
+            grid-column: 1 / -1;
+            padding: 40px;
+            font-size: 1.2rem;
+            color: #6c757d;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            color: #6c757d;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>VESTIQ</h1>
+        <p>Ghidul tău online pentru branduri de îmbrăcăminte</p>
+    </header>
+
+    <div class="controls">
+        <input type="text" id="searchInput" placeholder="Caută pe Vestiq (ex: Nike, Zara, Gucci)...">
+        <div class="filters">
+            <button class="filter-btn active" data-category="toate">Toate</button>
+            <button class="filter-btn" data-category="sport">Sport</button>
+            <button class="filter-btn" data-category="casual">Casual & Streetwear</button>
+            <button class="filter-btn" data-category="luxury">Luxury</button>
+        </div>
+    </div>
+
+    <div class="brands-grid" id="brandsContainer"></div>
+
+    <footer>
+        &copy; 2026 Vestiq. Toate drepturile rezervate.
+    </footer>
+
+    <script>
+        const branduri = [
+            { nume: "Nike", categorie: "sport", descriere: "Încălțăminte, îmbrăcăminte și echipamente sportive de performanță.", link: "https://nike.com" },
+            { nume: "Adidas", categorie: "sport", descriere: "Brand global de articole sportive și modă urbană.", link: "https://adidas.com" },
+            { nume: "Zara", categorie: "casual", descriere: "Modă contemporană și tendințe actuale pentru femei, bărbați și copii.", link: "https://zara.com" },
+            { nume: "H&M", categorie: "casual", descriere: "Haine accesibile și sustenabile pentru stilul de zi cu zi.", link: "https://hm.com" },
+            { nume: "Gucci", categorie: "luxury", descriere: "Casă de modă italiană de lux, renumită pentru design și marochinărie.", link: "https://gucci.com" },
+            { nume: "Louis Vuitton", categorie: "luxury", descriere: "Brand francez de lux simbol al eleganței și calității.", link: "https://louisvuitton.com" },
+            { nume: "Stüssy", categorie: "casual", descriere: "Pionier al culturii streetwear și surfwear din California.", link: "https://stussy.com" },
+            { nume: "Puma", categorie: "sport", descriere: "Echipamente sportive și încălțăminte inspirate din atletism.", link: "https://puma.com" }
+        ];
+
+        const container = document.getElementById("brandsContainer");
+        const searchInput = document.getElementById("searchInput");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        let categorieCurenta = "toate";
+
+        function afiseazaBranduri() {
+            const textCautat = searchInput.value.toLowerCase();
+            container.innerHTML = "";
+
+            const filtrate = branduri.filter(brand => {
+                const potrivireNume = brand.nume.toLowerCase().includes(textCautat) || 
+                                      brand.descriere.toLowerCase().includes(textCautat);
+                const potrivireCategorie = categorieCurenta === "toate" || brand.categorie === categorieCurenta;
+                return potrivireNume && potrivireCategorie;
+            });
+
+            if (filtrate.length === 0) {
+                container.innerHTML = `<div class="no-results">Nu a fost găsit niciun brand pe Vestiq pentru căutarea ta.</div>`;
+                return;
+            }
+
+            filtrate.forEach(brand => {
+                const card = document.createElement("div");
+                card.className = "brand-card";
+                card.innerHTML = `
+                    <div>
+                        <div class="brand-category">${brand.categorie}</div>
+                        <h2 class="brand-name">${brand.nume}</h2>
+                        <p class="brand-desc">${brand.descriere}</p>
+                    </div>
+                    <a href="${brand.link}" target="_blank" class="brand-link">Vizitează site-ul</a>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        searchInput.addEventListener("input", afiseazaBranduri);
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                categorieCurenta = btn.getAttribute("data-category");
+                afiseazaBranduri();
+            });
+        });
+
+        afiseazaBranduri();
+    </script>
+
+</body>
+</html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vestiq — Descoperă Branduri de Haine</title>
+    <meta name="description" content="Caută și descoperă cele mai populare branduri de îmbrăcăminte sport, casual și luxury pe Vestiq.">
+    <meta name="keywords" content="branduri haine, moda, vestiq, haine sport, streetwear, luxury">
+    <meta name="robots" content="index, follow">
+    <!-- Restul codului CSS rămâne la fel -->
+</head>
+
+
+
